@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Name · Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2B2238; --ink-soft:#5D5470; --bg:#FFFAF3; --surface:#FFFFFF; --line:#EADFD3;
+  --btn-bg:#4B2A5C; --btn-fg:#FFFFFF; --link:#9C3A5E; --accent:#B8456B; --gold:#F2B13A;
+  --chip:#FFF1CF; --hero-top:#FFEDE3; --deep:#2B2238;
+  --band-story:#FBE1D7; --band-services:#E4EFDD; --band-testi:#FFF1CF;
+  --s1:#DCE9D5; --s2:#FBE4A6; --s3:#F6CDBB; --s4:#DAD7EE;
+  --m1:#8DB58A; --m2:#F2B13A; --m3:#E58A6B; --m4:#8F89CC;
+  --head:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#FBF1E6; --ink-soft:#CFC4DC; --bg:#1E1829; --surface:#2A2238; --line:#41375A;
+    --btn-bg:#F2B13A; --btn-fg:#2B2238; --link:#FFB5C8; --accent:#FFA3BC;
+    --chip:#3A3150; --hero-top:#2A2038; --deep:#120D1B;
+    --band-story:#35243A; --band-services:#1F2D2B; --band-testi:#2B2640;
+    --s1:#2C4036; --s2:#4A4022; --s3:#4A302B; --s4:#34305A; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#FBF1E6; --ink-soft:#CFC4DC; --bg:#1E1829; --surface:#2A2238; --line:#41375A;
+  --btn-bg:#F2B13A; --btn-fg:#2B2238; --link:#FFB5C8; --accent:#FFA3BC;
+  --chip:#3A3150; --hero-top:#2A2038; --deep:#120D1B;
+  --band-story:#35243A; --band-services:#1F2D2B; --band-testi:#2B2640;
+  --s1:#2C4036; --s2:#4A4022; --s3:#4A302B; --s4:#34305A; color-scheme: dark;
+}
+html{scroll-behavior:smooth; scroll-padding-top:calc(env(safe-area-inset-top,0px) + 90px);}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.7}
+h1,h2,h3{font-family:var(--head);line-height:1.12;margin:0 0 .5em;letter-spacing:-.01em;font-weight:700}
+h1{font-size:clamp(1.75rem,4.3vw,3.1rem);font-weight:500}
+h1 span,h1 em{display:block}
+@media (max-width:760px){h1{font-size:clamp(1.75rem,7vw,3rem)}}
+h1 em,h2 em{font-style:italic;color:var(--accent);font-weight:500}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:500}
+h3{font-size:1.3rem}
+p{margin:0 0 1em;max-width:62ch}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+section{padding:clamp(3.2rem,8vw,5.8rem) 0}
+.eyebrow{display:inline-block;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;color:var(--link);margin-bottom:1rem}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;flex-wrap:wrap}
+.brand{font-family:var(--head);font-weight:700;font-size:1.25rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.brand::before{content:"";width:1.15rem;height:1.15rem;border-radius:50%;background:conic-gradient(var(--m1) 0 25%,var(--m2) 0 50%,var(--m3) 0 75%,var(--m4) 0)}
+nav{display:flex;gap:1.25rem;overflow-x:auto;max-width:100%}
+nav a{color:var(--ink-soft);text-decoration:none;font-weight:500;white-space:nowrap;padding:.25rem 0;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink);border-color:var(--gold)}
+
+/* buttons */
+.btn{display:inline-block;background:var(--btn-bg);color:var(--btn-fg);font:600 1rem var(--body);padding:.85rem 1.5rem;border-radius:999px;text-decoration:none;border:2px solid var(--btn-bg);cursor:pointer;text-align:center}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.small{padding:.55rem 1.1rem;font-size:.95rem}
+.row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+
+/* hero */
+.hero-sec{position:relative;overflow:hidden;
+  background:radial-gradient(circle at 92% 8%, rgba(242,177,58,.30), transparent 40%),
+             radial-gradient(circle at 0% 100%, rgba(184,69,107,.12), transparent 45%),
+             linear-gradient(180deg,var(--hero-top),var(--bg))}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,6vw,4.5rem);align-items:center}
+#intro p{font-size:1.2rem;color:var(--ink-soft)}
+.pills{list-style:none;padding:0;margin:1.8rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem}
+.pills li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.3rem .9rem;font-size:.92rem;font-weight:500;color:var(--ink-soft)}
+.portrait{justify-self:center;width:min(340px,100%);aspect-ratio:1;border-radius:50%;padding:10px;
+  background:conic-gradient(var(--m1) 0 25%,var(--m2) 0 50%,var(--m3) 0 75%,var(--m4) 0);box-shadow:0 16px 36px rgba(43,34,56,.18)}
+.portrait .frame{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--btn-bg);display:grid;place-items:center;border:6px solid var(--surface)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait .initials{font-family:var(--head);font-size:5rem;color:#fff;font-weight:500}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.portrait{order:-1;width:min(240px,70%)}}
+
+/* seasons */
+.seasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:2rem}
+.season{border-radius:24px;padding:1.5rem 1.4rem 1.6rem}
+.season:nth-child(1){background:var(--s1)}.season:nth-child(2){background:var(--s2)}
+.season:nth-child(3){background:var(--s3)}.season:nth-child(4){background:var(--s4)}
+.season .ico{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.65);display:grid;place-items:center;margin-bottom:.9rem;color:#2B2238}
+.season .ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.season h3{margin-bottom:.1em}
+.season .line{font-weight:600;margin-bottom:.5em;color:var(--ink)}
+.season p{margin:0;color:var(--ink-soft);font-size:.99rem}
+.season p:not(.line)+p{margin-top:.7em}
+
+/* bands */
+.b-story{background:var(--band-story)}
+.b-services{background:var(--band-services)}
+.b-testi{background:var(--band-testi)}
+.story-grid #storyText p{max-width:none}
+.story-grid.has-quote{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}
+.pull{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:2rem 2rem 1.8rem;font-family:var(--head);font-style:italic;font-weight:500;font-size:clamp(1.3rem,2.4vw,1.75rem);line-height:1.35;box-shadow:0 14px 30px rgba(43,34,56,.10)}
+.pull::before{content:"\201C";display:block;font-size:4.5rem;line-height:.6;height:2.2rem;color:var(--m3);font-style:normal}
+.pull::after{content:"\201D";display:block;font-size:4.5rem;line-height:.5;height:1.6rem;margin-top:.6rem;text-align:right;color:var(--m3);font-style:normal}
+@media (max-width:760px){.story-grid.has-quote{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.5rem,5vw,4rem)}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+
+/* about tabs */
+.tablist{display:flex;gap:.6rem;overflow-x:auto;padding:.3rem .1rem .8rem;margin-top:1.4rem}
+.tab{font:600 .98rem var(--body);white-space:nowrap;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:.6rem 1.15rem;cursor:pointer}
+.tab:hover{border-color:var(--gold)}
+.tab[aria-selected="true"]{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:clamp(1.4rem,4vw,2.2rem)}
+.panel.prose p{max-width:none;font-size:1.08rem;line-height:1.8}
+u{text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
+.panel[hidden]{display:none}
+.panel p:last-child{margin-bottom:0}
+.panel h3.sub{margin:2.6rem 0 1.1rem}
+.panel h3.sub:first-child{margin-top:0}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.item{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:.9rem 1.1rem}
+.item b{display:block;font-family:var(--head);font-size:1.1rem;font-weight:700}
+.item .meta{color:var(--link);font-weight:600;font-size:.95rem}
+.item p{margin:.3em 0 0;color:var(--ink-soft);font-size:.98rem}
+.item ul.notes{margin:.4em 0 0;padding-left:1.2rem;color:var(--ink-soft);font-size:.98rem}
+.item ul.notes li{margin:.15em 0}
+.chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.chips li{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:.4rem 1.05rem;font-weight:600}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.4rem;margin-top:2rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.6rem;display:flex;flex-direction:column}
+.card.featured{border:2px solid var(--gold);position:relative}
+.badge{position:absolute;top:-.8rem;left:1.2rem;background:var(--gold);color:#2B2238;font-weight:600;font-size:.85rem;padding:.15rem .8rem;border-radius:999px}
+.price{font-family:var(--head);font-size:1.9rem;font-weight:700;margin:.2rem 0}
+.price small{font:500 .95rem var(--body);color:var(--ink-soft)}
+.card ul{padding-left:1.1rem;margin:.4rem 0 1rem;color:var(--ink-soft)}
+.card .btn{margin-top:auto}
+.note{color:var(--ink-soft);font-size:.98rem;margin-top:1.5rem;max-width:none}
+.booking{margin-top:2rem;padding:1.4rem 1.6rem;border-radius:20px;border:2px dashed var(--m1);background:rgba(255,255,255,.45);display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+.booking p{margin:0}
+
+/* testimonials */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem;margin:2rem 0}
+blockquote{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.5rem 1.6rem;position:relative}
+blockquote::before{content:"“";font-family:var(--head);font-size:3.8rem;color:var(--m3);line-height:.6;display:block;height:1.5rem}
+blockquote p{margin:.4em 0 1em}
+blockquote footer{font-weight:600}
+blockquote footer span{display:block;font-weight:400;color:var(--ink-soft);font-size:.95rem}
+.empty{padding:1.5rem;border:2px dashed var(--m2);border-radius:20px;color:var(--ink-soft);margin:2rem 0;background:rgba(255,255,255,.5)}
+form{display:grid;gap:1rem;max-width:760px}
+label{font-weight:600;display:grid;gap:.35rem}
+input[type=text],textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:.75rem .9rem;width:100%}
+input[type=text]:focus,textarea:focus{border-color:var(--accent)}
+textarea{min-height:140px;resize:vertical}
+.check{display:flex;gap:.6rem;align-items:center;font-weight:500}
+.check input{width:1.2rem;height:1.2rem;accent-color:var(--btn-bg)}
+.hint{font-size:.95rem;color:var(--ink-soft);margin:0;max-width:none}
+[hidden]{display:none !important}
+
+/* contact */
+#contact{background:var(--deep);color:#FFF3E6}
+#contact h2{color:#fff}
+#contact h2 em{color:#FFC3D1}
+#contact a{color:#FFD98A}
+#contact .btn{background:var(--gold);border-color:var(--gold);color:#2B2238}
+#contact .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.contact-list{display:grid;gap:.8rem;margin:1.2rem 0 1.6rem}
+.contact-list div{display:flex;gap:.8rem;flex-wrap:wrap}
+.contact-list b{min-width:5.5rem}
+.contact-list a{overflow-wrap:anywhere}
+footer.site{padding:2rem 0 3rem;color:var(--ink-soft);font-size:.95rem;border-top:1px solid var(--line)}
+footer.site p{max-width:none;margin:0}
+
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+     EDIT HERE: everything on the page comes from this one block.
+     Replace the text between the quotes. Keep the quote marks and commas.
+     Anything starting with // is a note to you and is ignored by the page.
+     To use an optional item, delete the // at the start of its line.
+
+     PARAGRAPHS: each paragraph goes in its own quotes, separated by commas.
+     Never press Enter inside the quotes.
+     FORMATTING inside any paragraph: **bold**, *italic*, __underline__
+     e.g. "I love **puns**, the colour *orange* and __potato salad__."
+     Photo: a file name like "photo.jpg" (same folder) or leave "" for initials.
+     ===================================================================== -->
+<script>
+const SITE = {
+  name: "",
+  eyebrow: "",
+  tagline: "Embrace who you are.",
+  taglineAccent: "Navigate your seasons.",
+  intro: ["Hi! I’m Charlene, and I'm glad you're here. I believe each of us has our own unique identity and distinctive potential, with so much to discover through the different seasons of life. If you like, I'd love to walk alongside you through meaningful conversations - exploring new perspectives, challenging you when needed, and cheering you on when you need that little push to move forward.","No judgement, just honest and authentic conversations, in a safe space where you can be yourself.","Shall we have a chat?"],
+  credentials: [                     // small tags under the buttons: your background at a glance
+    
+  ],
+  photo: "charlene-o-2.jpg",                         // e.g. "photo.jpg"
+
+  // ----- "Whatever season you’re in" (the four cards near the top) -----
+  seasonsTitle: "Whatever season you’re in",
+  seasonsIntro: "Life moves in seasons. I’ll be next to you in each one: listening closely, asking honest questions, challenging and cheering you on.",
+  seasons: [                         // keep these four, in this order (spring, summer, autumn, winter)
+    { name: "Spring", line: "Starting something new", text: "A new role, a new city, a new chapter. Let’s plant it well." },
+    { name: "Summer", line: "Building momentum", text: "You know what you want. Let’s turn energy into steady progress." },
+    { name: "Autumn", line: "Letting go and transitioning", text: "Endings and changes. Let’s release what no longer fits." },
+    { name: "Winter", line: "Resting and rebuilding", text: "Slow seasons, caring for others. Let’s restore your strength and find clarity." }
+  ],
+
+  // Why I became a coach (the section after the seasons)
+  story: [
+    "I've often been the listening ear and safe space for people around me. Having experienced coaching myself, I've come to appreciate the power of meaningful conversations in uncovering new perspectives, unlocking possibilities, releasing emotions and creating space for growth.","That experience inspired me to become a coach - to offer others, both in my social and professional circles, the same space to pause, release, reflect, discover and move forward in ways that are empowering for them.",
+  ],
+  storyQuote: "Space to pause, release, reflect, discover and move forward.",   // optional highlight shown on the right. Use "" to hide it.
+
+  // ----- ABOUT ME: headings and wording (change anything between the quotes) -----
+  aboutTitle: "About", aboutAccent: "me",   // the big heading; the second part shows in italic rose
+  aboutIntro: "Pick a tab to get to know me.",
+  tabLabels: {                       // the names on the tabs
+    personal: "Just a little",
+    myseasons: "Seasons",
+    experience: "Experience",
+    focus: "Coaching focus areas",
+    approach: "Coaching approach",
+    languages: "Languages spoken"
+  },
+  experienceTitle: "Work background",             // heading inside the My experience tab
+  certificationsTitle: "Certifications and training",
+
+  // ----- ABOUT ME TABS. A tab is hidden automatically if you leave it empty [] -----
+
+  // Tab 1: A little about me (the personal side)
+  aboutMe: [
+    "I'm an ambivert who enjoys connecting with people just as much as I appreciate my own quiet time. Music and travelling bring me joy, while being a caregiver to an elderly loved one has shaped my perspectives on life's seasons, patience and being present.","Professionally, I've spent over 14 years in finance, working with people across different cultures and backgrounds.","A few fun facts: I love puns, the colour orange, and have an inexplicable soft spot for potatoes in all their forms - the best being potato salad!"
+  ],
+
+  // Tab 2: My seasons. How you understand each season from your own experience.
+  // Keep the four in this order (spring, summer, autumn, winter). Remove all four lines to hide the tab.
+  mySeasonsIntro: "Some of my seasons that might resonate with you:",
+  mySeasons: [
+    { name: "Spring", line: "Stepping into my second role", text: ["Walking into an IPO-aspiring tech firm as a finance analyst—and finally having my very own work desk—made me feel like the sky's the limit. Those early days taught me to set my intentions right from the start: getting clear on what I bring, how I want to show up, the boundaries I need, and what success really looks like for me.","*Whether you're stepping into a new chapter or role, I love helping you name what matters most before the noise starts.*"] },
+    { name: "Summer", line: "Building cross-cultural teams", text: ["My love for travel and connecting across cultures kept my momentum going as I helped build new teams and train people from different backgrounds. Juggling time zones and communication gaps wasn't easy, so I learned to set short-term and longer-term milestones—giving myself room to sprint while pausing to reframe along the way.","*In our work together, we'll build steady rhythms that keep you moving forward without losing sight of the bigger picture.*"] },
+    { name: "Autumn", line: "Transitioning to a year-long sabbatical", text: ["Burnout and a health scare pushed me to take a leap that asked for real courage. Stepping off the treadmill meant letting go of career achievements, slowing down enough to stop and smell the flowers, and asking why I was pushing so hard in the first place. In that quiet space, I re-examined my priorities and learned to rediscover and love myself again.","*If you're feeling stretched thin or ready for a reset, I hold space for you to question old expectations and come home to yourself.*"] },
+    { name: "Winter", line: "Caregiving for 96-year-old grandma", text: ["Four years in and still ongoing, I've learnt that sometimes I only have strength enough for one day at a time—and that it's okay not to know what tomorrow holds. Even with my introverted side, I've realized I need an outlet to let my thoughts and emotions out, and to let go of the lie that no one understands. Priorities shift and sacrifices happen, which makes simple gifts—like a good night's sleep—something I never take for granted.","*When life feels heavy or uncertain, I offer a grounded, safe place to exhale, unpack what you're carrying, and find your footing again.*"] }
+  ],
+
+  // Tab 3: My experience. Work background. One card is enough; copy the block to add more.
+  experience: [
+    { role: "Senior Manager, Controllership", org: "", years: "Over 10 years", note: ["Business partnering with different internal stakeholders","Building cross-cultural teams","Restructuring","Project management - Transformation"] },
+    { role: "Senior Auditor", org: "", years: "Over 3 years", note: "Collaborating with internal stakeholders and external clients, both local and globally" }
+  ],
+  // Tab 3: My experience. Certifications and training. One card is enough; copy the block to add more.
+  certifications: [
+    { name: "Certified Coach", detail: "Collective Change Institute, Jan 2025" }
+  ],
+
+  // Tab 3: My coaching focus areas (short tags)
+  focusAreas: [
+    "Personal Growth & Transformation", "Life Purpose & Meaning", "Caregiver Sustainability & Navigation", 
+    "Cross-Cultural Leadership & Development", "Interpersonal Relationships & Communication"
+  ],
+
+  // Tab 4: My coaching approach
+  approach: [
+    "Grounded in **curiosity, empathy** and a balance of **support and challenge**, I seek to create a safe, non-judgmental space where you can pause, release, explore your thoughts, uncover new perspectives and take intentional steps forward. I'll walk alongside you as you discover what growth and progress look like in your own season."
+  ],
+
+  // Tab 5: Languages spoken
+  languages: [ "English" ],
+
+  // ----- SERVICES: headings and wording -----
+  servicesTitle: "Walking", servicesAccent: "alongside you",
+  servicesIntro: "Pick a starting point. Not sure? Begin with a discovery chat.",
+
+  // ----- SERVICES (copy a block to add more) -----
+  // featured: true shows a "Most popular" marker on that card. Leave false for now.
+  services: [
+    { name: "Discovery chat", length: "30 min", price: "Free", featured: false,
+      points: ["Get to know each other", "Talk through your season", "No pressure to continue"] },
+    { name: "1:1 coaching session", length: "60 min", price: "$00", featured: false,
+      points: ["Single session", "Focused on one challenge", "Action steps to take away"] }
+    // OPTIONAL: delete the // at the start of the next 3 lines (and add a comma after the block above) to show a package.
+    // ,{ name: "Coaching package", length: "6 sessions", price: "$000", featured: false,
+    //   points: ["Fortnightly sessions", "Between-session check-ins", "Best for lasting change"] }
+  ],
+  pricingNote: "Prices in SGD. Packages can be paid in instalments. Ask me if you’re unsure what fits.",
+
+  bookingUrl: "",                    // later: paste your scheduling link here (Calendly, etc.) and a Book button appears
+
+  testimonials: [                    // approved ones only. Leave name "" for Anonymous
+    // { quote: "Words from the client.", name: "First name", detail: "e.g. Past client" },
+  ],
+
+  contact: {
+    email: "charleneooi.biz@gmail.com",
+    phone: "",                       // optional, e.g. "+65 0000 0000"
+    links: [                         // optional. Must start with https://
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/charleneooi" }
+      // OPTIONAL: delete the // below (and add a comma after the LinkedIn line) to show Instagram.
+      // ,{ label: "Instagram", url: "https://www.instagram.com/your-handle" }
+    ]
+  }
+};
+</script>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" id="brand"></a>
+    <nav aria-label="Main">
+      <a href="#seasons">Seasons</a>
+      <a href="#story">My story</a>
+      <a href="#about">About me</a>
+      <a href="#services">Services</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero-sec">
+    <div class="wrap hero">
+      <div>
+        <span class="eyebrow" id="eyebrow"></span>
+        <h1><span id="tagline"></span> <em id="taglineAccent"></em></h1>
+        <div id="intro"></div>
+        <div class="row">
+          <a class="btn" href="#contact">Say hello</a>
+          <a class="btn ghost" href="#services">See how I can help</a>
+        </div>
+        <ul class="pills" id="pills"></ul>
+      </div>
+      <div class="portrait"><div class="frame" id="photo"></div></div>
+    </div>
+  </section>
+
+  <section id="seasons">
+    <div class="wrap">
+      <h2 id="seasonsTitle"></h2>
+      <p id="seasonsIntro"></p>
+      <div class="seasons" id="seasonList"></div>
+    </div>
+  </section>
+
+  <section id="story" class="b-story">
+    <div class="wrap">
+      <h2>Why I became <em>a coach</em></h2>
+      <div class="story-grid" id="storyGrid">
+        <div id="storyText"></div>
+        <div class="pull" id="storyQuote" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2><span id="aboutTitle"></span> <em id="aboutAccent"></em></h2>
+      <p id="aboutIntro"></p>
+      <div class="tablist" id="tablist" role="tablist" aria-label="About me"></div>
+      <div id="tabpanels"></div>
+    </div>
+  </section>
+
+  <section id="services" class="b-services">
+    <div class="wrap">
+      <h2><span id="servicesTitle"></span> <em id="servicesAccent"></em></h2>
+      <p id="servicesIntro"></p>
+      <div class="services" id="serviceList"></div>
+      <p class="note" id="pricingNote"></p>
+      <div class="booking" id="booking"></div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="b-testi">
+    <div class="wrap">
+      <h2>Kind words <em>from clients</em></h2>
+      <div id="quotes"></div>
+
+      <h3>Worked with me? Share your experience</h3>
+      <form id="tform">
+        <label>Your testimonial
+          <textarea id="tmsg" required placeholder="What changed for you after working together?"></textarea>
+        </label>
+        <label>Your name
+          <input type="text" id="tname" autocomplete="name" placeholder="First name is fine">
+        </label>
+        <label class="check"><input type="checkbox" id="tanon"> Post anonymously</label>
+        <div>
+          <button class="btn" type="submit">Send my testimonial</button>
+        </div>
+        <p class="hint">This opens an email to me. I’ll post it with your name, or as “Anonymous” if you tick the box.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap two">
+      <div>
+        <h2>Let’s walk <em>together</em></h2>
+        <p>Tell me a little about what’s on your mind. I’ll reply within a couple of days.</p>
+      </div>
+      <div>
+        <div class="contact-list" id="contactList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap"><p id="foot"></p></div></footer>
+
+<script>
+(function(){
+  var S = SITE;
+  /* ignore empty items in simple lists, so a blank "" never shows as an empty tag */
+  ["focusAreas","languages","credentials"].forEach(function(k){ if(S[k]) S[k] = S[k].filter(function(t){ return String(t).trim() !== ""; }); });
+  var $ = function(id){ return document.getElementById(id); };
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function safe(u){ return /^(https:\/\/|mailto:|tel:)/.test(u||"") ? u : "#"; }
+  function rich(node, text){
+    var s = String(text).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    s = s.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/__(.+?)__/g,"<u>$1</u>").replace(/\*(.+?)\*/g,"<em>$1</em>");
+    node.innerHTML = s;
+  }
+  function paras(box, arr){ (arr||[]).forEach(function(t){ var p = el("p"); rich(p, t); box.appendChild(p); }); }
+  function has(a){ return a && a.length > 0; }
+
+  document.title = S.name + " · Coach";
+  $("brand").textContent = S.name;
+  $("eyebrow").textContent = S.eyebrow || "";
+  $("tagline").textContent = S.tagline;
+  $("taglineAccent").textContent = S.taglineAccent || "";
+  paras($("intro"), [].concat(S.intro));
+  (S.credentials||[]).forEach(function(c){ $("pills").appendChild(el("li",null,c)); });
+  if(!has(S.credentials)) $("pills").hidden = true;
+
+  var ph = $("photo");
+  if(S.photo){
+    var img = el("img"); img.src = S.photo; img.alt = "Portrait of " + S.name; ph.appendChild(img);
+  } else {
+    var ini = S.name.split(/\s+/).map(function(w){return w[0]||"";}).join("").slice(0,2).toUpperCase();
+    ph.appendChild(el("span","initials",ini));
+  }
+
+  /* ---------- Seasons ---------- */
+  var ICONS = [
+    '<path d="M12 21v-9"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/>',
+    '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+    '<path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14z"/><path d="M5 19l8-8"/>',
+    '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'
+  ];
+  if(has(S.seasons)){
+    $("seasonsTitle").textContent = S.seasonsTitle || "";
+    $("seasonsIntro").textContent = S.seasonsIntro || "";
+    S.seasons.slice(0,4).forEach(function(s,i){
+      var c = el("div","season");
+      var ic = el("div","ico"); ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[i] + '</svg>'; c.appendChild(ic);
+      c.appendChild(el("h3",null,s.name));
+      c.appendChild(el("p","line",s.line));
+      paras(c, [].concat(s.text));
+      $("seasonList").appendChild(c);
+    });
+  } else { $("seasons").hidden = true; }
+
+  paras($("storyText"), S.story);
+  if(S.storyQuote){ $("storyQuote").textContent = S.storyQuote; $("storyQuote").hidden = false; $("storyGrid").classList.add("has-quote"); }
+
+  function T(v, d){ return v != null ? v : d; }
+  $("aboutTitle").textContent = T(S.aboutTitle, "About");
+  $("aboutAccent").textContent = T(S.aboutAccent, "me");
+  $("aboutIntro").textContent = T(S.aboutIntro, "");
+  $("servicesTitle").textContent = T(S.servicesTitle, "Walking");
+  $("servicesAccent").textContent = T(S.servicesAccent, "alongside you");
+  $("servicesIntro").textContent = T(S.servicesIntro, "");
+
+  /* ---------- About me tabs ---------- */
+  var L = S.tabLabels || {};
+  var tabs = [
+    { id:"personal", label:(L.personal||"A little about me"), show: has(S.aboutMe), build: function(p){ paras(p, S.aboutMe); } },
+    { id:"myseasons", label:(L.myseasons||"My seasons"), show: has(S.mySeasons), build: function(p){
+        if(S.mySeasonsIntro) p.appendChild(el("p",null,S.mySeasonsIntro));
+        var g = el("div","seasons");
+        S.mySeasons.slice(0,4).forEach(function(s,i){
+          var c = el("div","season");
+          var ic = el("div","ico"); ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[i] + '</svg>'; c.appendChild(ic);
+          c.appendChild(el("h3",null,s.name));
+          if(s.line) c.appendChild(el("p","line",s.line));
+          paras(c, [].concat(s.text));
+          g.appendChild(c);
+        });
+        p.appendChild(g);
+      } },
+    { id:"experience", label:(L.experience||"My experience"), show: has(S.experience) || has(S.certifications), build: function(p){
+        if(has(S.experience)){
+          p.appendChild(el("h3","sub",T(S.experienceTitle,"Work background")));
+          var g = el("div","items");
+          S.experience.forEach(function(x){
+            var d = el("div","item");
+            d.appendChild(el("b",null,x.role));
+            var m = [x.org, x.years].filter(Boolean).join(" · ");
+            if(m) d.appendChild(el("span","meta",m));
+            if(x.note){
+              if(Array.isArray(x.note)){ var ul = el("ul","notes"); x.note.forEach(function(t){ var li = el("li"); rich(li,t); ul.appendChild(li); }); d.appendChild(ul); }
+              else { var np = el("p"); rich(np,x.note); d.appendChild(np); }
+            }
+            g.appendChild(d);
+          });
+          p.appendChild(g);
+        }
+        if(has(S.certifications)){
+          p.appendChild(el("h3","sub",T(S.certificationsTitle,"Certifications and training")));
+          var g2 = el("div","items");
+          S.certifications.forEach(function(x){
+            var d = el("div","item");
+            d.appendChild(el("b",null,x.name));
+            if(x.detail) d.appendChild(el("span","meta",x.detail));
+            g2.appendChild(d);
+          });
+          p.appendChild(g2);
+        }
+      } },
+    { id:"focus", label:(L.focus||"My coaching focus areas"), show: has(S.focusAreas), build: function(p){
+        var u = el("ul","chips"); S.focusAreas.forEach(function(t){ u.appendChild(el("li",null,t)); }); p.appendChild(u);
+      } },
+    { id:"approach", label:(L.approach||"My coaching approach"), show: has(S.approach), build: function(p){ paras(p, S.approach); } },
+    { id:"languages", label:(L.languages||"Languages spoken"), show: has(S.languages), build: function(p){
+        var u = el("ul","chips"); S.languages.forEach(function(t){ u.appendChild(el("li",null,t)); }); p.appendChild(u);
+      } }
+  ].filter(function(t){ return t.show; });
+
+  var btns = [], pans = [];
+  function select(i, focus){
+    btns.forEach(function(b,j){ b.setAttribute("aria-selected", j===i ? "true":"false"); b.tabIndex = j===i ? 0 : -1; pans[j].hidden = j!==i; });
+    if(focus) btns[i].focus();
+  }
+  tabs.forEach(function(t,i){
+    var b = el("button","tab",t.label); b.type="button"; b.setAttribute("role","tab"); b.id="tab-"+t.id; b.setAttribute("aria-controls","panel-"+t.id);
+    var p = el("div","panel"); p.id="panel-"+t.id; p.setAttribute("role","tabpanel"); p.setAttribute("aria-labelledby",b.id);
+    t.build(p);
+    if(t.id==="personal" || t.id==="approach"){ p.classList.add("prose"); }
+    b.addEventListener("click", function(){ select(i,false); });
+    b.addEventListener("keydown", function(e){
+      var n = null;
+      if(e.key==="ArrowRight") n = (i+1)%tabs.length;
+      else if(e.key==="ArrowLeft") n = (i-1+tabs.length)%tabs.length;
+      else if(e.key==="Home") n = 0;
+      else if(e.key==="End") n = tabs.length-1;
+      if(n!==null){ e.preventDefault(); select(n,true); }
+    });
+    $("tablist").appendChild(b); $("tabpanels").appendChild(p); btns.push(b); pans.push(p);
+  });
+  if(tabs.length) select(0,false); else $("about").hidden = true;
+
+  /* ---------- Services ---------- */
+  (S.services||[]).forEach(function(s){
+    var c = el("div","card" + (s.featured ? " featured" : ""));
+    if(s.featured) c.appendChild(el("span","badge","Most popular"));
+    c.appendChild(el("h3",null,s.name));
+    var p = el("div","price",s.price); p.appendChild(el("small",null,"  " + s.length)); c.appendChild(p);
+    var ul = el("ul"); (s.points||[]).forEach(function(t){ ul.appendChild(el("li",null,t)); }); c.appendChild(ul);
+    var b = el("a","btn small","Ask about this"); b.href = "#contact"; c.appendChild(b);
+    $("serviceList").appendChild(c);
+  });
+  $("pricingNote").textContent = S.pricingNote || "";
+
+  var bk = $("booking");
+  if(S.bookingUrl){
+    bk.appendChild(el("p",null,"Ready to pick a time?"));
+    var bb = el("a","btn","Book a session"); bb.href = safe(S.bookingUrl); bb.target="_blank"; bb.rel="noopener"; bk.appendChild(bb);
+  } else {
+    bk.appendChild(el("p",null,"Online booking is coming soon. For now, send me a message and we’ll find a time."));
+    var cb = el("a","btn ghost small","Message me"); cb.href = "#contact"; bk.appendChild(cb);
+  }
+
+  /* ---------- Testimonials ---------- */
+  var q = $("quotes");
+  if(has(S.testimonials)){
+    var grid = el("div","quotes");
+    S.testimonials.forEach(function(t){
+      var b = el("blockquote");
+      b.appendChild(el("p",null,t.quote));
+      var f = el("footer",null,t.name || "Anonymous");
+      if(t.detail) f.appendChild(el("span",null,t.detail));
+      b.appendChild(f); grid.appendChild(b);
+    });
+    q.appendChild(grid);
+  } else {
+    q.appendChild(el("div","empty","Testimonials will appear here. If we’ve worked together, I’d love to hear from you below."));
+  }
+
+  /* ---------- Contact ---------- */
+  var email = S.contact.email;
+  function addRow(label, value, href){
+    var d = el("div"); d.appendChild(el("b",null,label));
+    if(href){ var a = el("a",null,value); a.href = href; d.appendChild(a); } else d.appendChild(el("span",null,value));
+    $("contactList").appendChild(d);
+  }
+  addRow("Email", email, "mailto:" + email);
+  if(S.contact.phone) addRow("Phone", S.contact.phone, "tel:" + S.contact.phone.replace(/[^+\d]/g,""));
+  (S.contact.links||[]).forEach(function(l){
+    var d = el("div"); d.appendChild(el("b",null,l.label));
+    var a = el("a",null,l.url.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"")); a.href = safe(l.url); a.target="_blank"; a.rel="noopener"; d.appendChild(a);
+    $("contactList").appendChild(d);
+  });
+
+  $("foot").textContent = "© " + new Date().getFullYear() + " " + S.name + ". Coaching is a partnership for growth and isn’t a substitute for therapy or medical care.";
+
+  $("tform").addEventListener("submit", function(e){
+    e.preventDefault();
+    var anon = $("tanon").checked;
+    var name = anon ? "Anonymous" : ($("tname").value.trim() || "Anonymous");
+    var body = $("tmsg").value.trim() + "\n\nFrom: " + name + "\nOK to post publicly: yes";
+    location.href = "mailto:" + email + "?subject=" + encodeURIComponent("Testimonial for " + S.name) + "&body=" + encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>
