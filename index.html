@@ -79,6 +79,7 @@ nav a:hover{color:var(--ink);border-color:var(--gold)}
              linear-gradient(180deg,var(--hero-top),var(--bg))}
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,6vw,4.5rem);align-items:center}
 #intro p{font-size:1.2rem;color:var(--ink-soft)}
+@media (max-width:760px){#intro p{font-size:1rem;line-height:1.65}}
 .pills{list-style:none;padding:0;margin:1.8rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem}
 .pills li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.3rem .9rem;font-size:.92rem;font-weight:500;color:var(--ink-soft)}
 .portrait{justify-self:center;width:min(340px,100%);aspect-ratio:1;border-radius:50%;padding:10px;
@@ -299,6 +300,11 @@ const SITE = {
 
   bookingUrl: "",                    // later: paste your scheduling link here (Calendly, etc.) and a Book button appears
 
+  // ----- TESTIMONIALS -----
+  showTestimonials: true,            // false = hide the whole Testimonials section and its menu link
+  showTestimonialForm: true,         // false = keep approved quotes below, but hide the "share your experience" form
+  testimonialFormUrl: "",            // paste your Formspree link here so testimonials land in your inbox. "" = use the visitor's email app instead
+
   testimonials: [                    // approved ones only. Leave name "" for Anonymous
     // { quote: "Words from the client.", name: "First name", detail: "e.g. Past client" },
   ],
@@ -388,6 +394,7 @@ const SITE = {
       <h2>Kind words <em>from clients</em></h2>
       <div id="quotes"></div>
 
+      <div id="tformBox">
       <h3>Worked with me? Share your experience</h3>
       <form id="tform">
         <label>Your testimonial
@@ -400,8 +407,10 @@ const SITE = {
         <div>
           <button class="btn" type="submit">Send my testimonial</button>
         </div>
-        <p class="hint">This opens an email to me. I’ll post it with your name, or as “Anonymous” if you tick the box.</p>
+        <p class="hint" id="thint">This opens an email to me. I’ll post it with your name, or as “Anonymous” if you tick the box.</p>
+        <p class="hint" id="tstatus" role="status"></p>
       </form>
+      </div>
     </div>
   </section>
 
@@ -616,11 +625,36 @@ const SITE = {
 
   $("foot").textContent = "© " + new Date().getFullYear() + " " + S.name + ". Coaching is a partnership for growth and isn’t a substitute for therapy or medical care.";
 
+  if(S.showTestimonials === false){
+    $("testimonials").hidden = true;
+    var nl = document.querySelector('nav a[href="#testimonials"]'); if(nl) nl.hidden = true;
+  }
+  if(S.showTestimonialForm === false) $("tformBox").hidden = true;
+  if(S.testimonialFormUrl) $("thint").textContent = "Your testimonial is sent to me privately. I’ll post it with your name, or as “Anonymous” if you tick the box.";
+
   $("tform").addEventListener("submit", function(e){
     e.preventDefault();
     var anon = $("tanon").checked;
     var name = anon ? "Anonymous" : ($("tname").value.trim() || "Anonymous");
-    var body = $("tmsg").value.trim() + "\n\nFrom: " + name + "\nOK to post publicly: yes";
+    var msg = $("tmsg").value.trim();
+    var status = $("tstatus");
+    if(S.testimonialFormUrl){
+      status.textContent = "Sending…";
+      fetch(S.testimonialFormUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ message: msg, name: name, _subject: "Testimonial for " + S.name })
+      }).then(function(r){
+        if(!r.ok) throw new Error("failed");
+        status.textContent = "Thank you! Your testimonial has been sent.";
+        $("tform").reset();
+      }).catch(function(){
+        status.textContent = "Sorry, that didn’t send. Please email it to " + email + " instead.";
+      });
+      return;
+    }
+    var body = msg + "\n\nFrom: " + name + "\nOK to post publicly: yes";
+    status.textContent = "If your email app didn’t open, please send your testimonial to " + email + ".";
     location.href = "mailto:" + email + "?subject=" + encodeURIComponent("Testimonial for " + S.name) + "&body=" + encodeURIComponent(body);
   });
 })();
